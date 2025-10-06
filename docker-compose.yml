@@ -1,0 +1,24 @@
+version: '3.8'
+services:
+  service1:
+    # Тут буде реальний образ (наприклад, ваш Python/Node.js app)
+    # Для тесту використовуємо простий веб-сервер Nginx:
+    image: nginxdemos/hello
+    container_name: backend-service-1
+    ports:
+      - "8081:80" # Зовнішній порт 8081, внутрішній 80
+    environment:
+      SERVICE_NAME: "Service 1"
+      DB_HOST: "rds-db-endpoint" # Буде замінено на справжній ендпоінт RDS
+      SERVICE2_URL: "http://service2:8082" # Комунікація між сервісами
+
+  service2:
+    image: nginxdemos/hello
+    container_name: backend-service-2
+    ports:
+      - "8082:80" # Зовнішній порт 8082
+    environment:
+      SERVICE_NAME: "Service 2"
+    # Залежність, щоб service2 запускався після service1
+    depends_on:
+      - service1
